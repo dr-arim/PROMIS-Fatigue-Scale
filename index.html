@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROMIS Fatigue Assessment - Dr Arim Gut Reset Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">Dr Arim Gut Reset Club</h1>
+                <p class="tagline">Evidence-Based Fatigue Assessment</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Welcome Section -->
+        <section id="welcome-section" class="section">
+            <div class="container">
+                <div class="welcome-content">
+                    <h2>Welcome to PROMIS Fatigue Assessment</h2>
+                    <p class="subtitle">Presented by <strong>Dr Arim Gut Reset Club</strong></p>
+                    
+                    <div class="intro-card card">
+                        <div class="card__body">
+                            <h3>About This Assessment</h3>
+                            <p>The PROMIS Fatigue Scale is a scientifically validated tool used by <strong>Dr Arim Gut Reset Club</strong> to measure fatigue symptoms over the past 7 days. This assessment will help you understand your current fatigue levels and their potential impact on your daily activities.</p>
+                            
+                            <div class="reliability-info">
+                                <h4>🔹 Reliability & Psychometric Strength</h4>
+                                <p>Both scales have very high reliability (Cronbach's α >0.9 in most validation studies), meaning consistent results when repeated. They're validated across conditions like rheumatoid arthritis, cancer, and fibromyalgia.</p>
+                            </div>
+
+                            <div class="assessment-info">
+                                <h4>What to Expect:</h4>
+                                <ul>
+                                    <li>7 carefully designed questions about your fatigue experience</li>
+                                    <li>Takes approximately 3-5 minutes to complete</li>
+                                    <li>Immediate, detailed results with interpretation</li>
+                                    <li>Professional recommendations from <strong>Dr Arim Gut Reset Club</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn--primary btn--lg" id="start-assessment-btn">Start Assessment</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patient Information Section -->
+        <section id="patient-info-section" class="section hidden">
+            <div class="container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%"></div>
+                    </div>
+                    <p class="progress-text">Step 1 of 3</p>
+                </div>
+
+                <div class="form-card card">
+                    <div class="card__body">
+                        <h2>Patient Information</h2>
+                        <p class="subtitle">Please provide your details for <strong>Dr Arim Gut Reset Club</strong> assessment</p>
+                        
+                        <form id="patient-form">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="age">Age *</label>
+                                    <input type="number" id="age" name="age" class="form-control" min="18" max="120" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="gender">Gender *</label>
+                                    <select id="gender" name="gender" class="form-control" required>
+                                        <option value="">Please select your gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                        <option value="prefer-not-to-say">Prefer not to say</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="medical-history">Brief Medical History (Optional)</label>
+                                <textarea id="medical-history" name="medical-history" class="form-control" rows="3" placeholder="Please describe any relevant medical conditions or symptoms..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="medications">Current Medications (Optional)</label>
+                                <textarea id="medications" name="medications" class="form-control" rows="2" placeholder="List any medications you're currently taking..."></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn--secondary" id="back-to-welcome-btn">Back</button>
+                                <button type="submit" class="btn btn--primary">Continue to Assessment</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment-section" class="section hidden">
+            <div class="container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%"></div>
+                    </div>
+                    <p class="progress-text">Step 2 of 3</p>
+                </div>
+
+                <div class="assessment-card card">
+                    <div class="card__body">
+                        <h2>PROMIS Fatigue Scale - Validated by Dr Arim Gut Reset Club</h2>
+                        <p class="instructions">Please respond to each question by selecting one option. Think about the past 7 days when answering each question.</p>
+                        
+                        <form id="assessment-form">
+                            <div id="questions-container"></div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn--secondary" id="back-to-patient-info-btn">Back</button>
+                                <button type="submit" class="btn btn--primary">Calculate Results</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="section hidden">
+            <div class="container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    <p class="progress-text">Assessment Complete</p>
+                </div>
+
+                <div class="results-card card">
+                    <div class="card__body">
+                        <h2>Your PROMIS Fatigue Assessment Results</h2>
+                        <p class="subtitle">Analyzed by <strong>Dr Arim Gut Reset Club</strong></p>
+                        
+                        <div class="results-summary">
+                            <div class="score-display">
+                                <div class="score-item">
+                                    <h3>Raw Score</h3>
+                                    <span id="raw-score" class="score-value">--</span>
+                                </div>
+                                <div class="score-item">
+                                    <h3>T-Score</h3>
+                                    <span id="t-score" class="score-value">--</span>
+                                </div>
+                            </div>
+                            
+                            <div id="score-interpretation" class="interpretation"></div>
+                        </div>
+                        
+                        <div class="recommendations">
+                            <h3>Recommendations from Dr Arim Gut Reset Club</h3>
+                            <div id="recommendations-content"></div>
+                        </div>
+                        
+                        <div class="educational-section">
+                            <h3>Understanding Your Results</h3>
+                            
+                            <div class="educational-card">
+                                <h4>🔹 Link with Inflammation</h4>
+                                <p><strong>Association, not causation:</strong> Fatigue and pain often correlate with elevated IL-6, TNF-α, and CRP in chronic inflammatory diseases. Example: In RA, higher PROMIS Fatigue scores correlate with higher CRP. In cancer and autoimmune diseases, similar correlations exist.</p>
+                                <p><strong>BUT:</strong> These questionnaires do not prove inflammation. Fatigue and pain can also come from anemia, thyroid disease, depression, poor sleep, or deconditioning. Inflammation is one of many possible contributors.</p>
+                            </div>
+                            
+                            <div class="educational-card">
+                                <h4>🔹 How Sure Can You Be?</h4>
+                                <p><strong>Questionnaires alone:</strong> You can be fairly sure about the symptom burden, but not about the biological inflammation itself.</p>
+                                <p><strong>Best practice:</strong> PROMIS scales are excellent for tracking how a patient feels over time, but to confirm inflammation you need objective labs like hs-CRP, ESR, IL-6, or other cytokines.</p>
+                            </div>
+                            
+                            <div class="educational-card doctors-take">
+                                <h4>✅ Dr Arim Gut Reset Club's Professional Take:</h4>
+                                <p>PROMIS Fatigue and Pain Interference are reliable tools for patient-reported outcomes, not diagnostic tests for inflammation. Think of them as smoke detectors (they signal that something might be burning), but you still need blood markers (the fire department) to confirm the actual fire.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="disclaimer">
+                            <h4>⚠️ Medical Disclaimer</h4>
+                            <p>This assessment tool is for educational purposes only and should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of <strong>Dr Arim Gut Reset Club</strong> or other qualified healthcare providers with any questions you may have regarding a medical condition. The PROMIS Fatigue Scale measures symptoms that may be associated with inflammation but does not diagnose any medical condition. Results should be interpreted in conjunction with clinical evaluation and laboratory tests.</p>
+                        </div>
+                        
+                        <div class="result-actions">
+                            <button type="button" class="btn btn--primary" id="print-results-btn">Print Results</button>
+                            <button type="button" class="btn btn--secondary" id="export-pdf-btn">Export to PDF</button>
+                            <button type="button" class="btn btn--outline" id="contact-doctor-btn">Contact Dr Arim Gut Reset Club</button>
+                            <button type="button" class="btn btn--outline" id="restart-assessment-btn">Take New Assessment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dr Arim Gut Reset Club</h3>
+                    <p>Evidence-based approaches to health and wellness through comprehensive assessment and personalized treatment plans.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <p>For consultations and appointments with <strong>Dr Arim Gut Reset Club</strong>, please reach out through our contact form or schedule a consultation.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dr Arim Gut Reset Club. All rights reserved. | PROMIS Fatigue Assessment Tool</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
